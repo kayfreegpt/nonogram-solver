@@ -1,39 +1,35 @@
 NOTICE — third-party software in this repository
 ================================================
 
-minisat.min.js
--------------
-The MiniSat JavaScript build shipped with logic-solver 2.0.1
-(https://github.com/meteor/logic-solver, MIT License, Copyright (c) 2015
-Meteor Development Group). MiniSat itself is by Niklas Een and Niklas
-Sorensson (http://minisat.se/, MIT License). The logic-solver MIT license
-follows; the same terms cover the vendored MiniSat JavaScript build:
+FastNonogramSolver
+------------------
+The search core (search.wasm) is built from upstream FastNonogramSolver
+(https://github.com/hyouv/FastNonogramSolver, MIT License, Copyright (c)
+2026 FastNonogramSolver contributors). Only its header-only line solver,
+propagation / probing / DFS engine (src/linesolve.h, src/engine.h,
+src/puzzle.h) and CNF encoder (src/sat.h) are used, driven by my own glue
+code (search.cpp). Its full MIT license text is in licenses/
+FastNonogramSolver.txt.
 
-  The MIT License (MIT)
-  Copyright (c) 2015 Meteor Development Group
-  Permission is hereby granted, free of charge, to any person obtaining a copy
-  of this software and associated documentation files (the "Software"), to deal
-  in the Software without restriction, including without limitation the rights
-  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-  copies of the Software, and to permit persons to whom the Software is
-  furnished to do so, subject to the following conditions:
-  The above copyright notice and this permission notice shall be included in
-  all copies or substantial portions of the Software.
-  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-  SOFTWARE.
+Kissat 4.0.2
+------------
+The SAT core (sat.wasm) is Kissat 4.0.2 (MIT License, Copyright (c)
+2021-2024 Armin Biere, University of Freiburg, Germany; Copyright (c)
+2019-2021 Armin Biere, Johannes Kepler University Linz, Austria), built
+from the 4.0.2 release tarball with the work-limit patch (which makes
+kissat_set_terminate effective inside the search loop), driven by my own
+wrapper (sat.c). Its full MIT license text is in licenses/Kissat.txt.
 
-Two numeric constants in the vendored file were changed from the npm
-2.0.1 original (no solver logic was touched):
-  1. The stock _solve/_solveAssuming reset MiniSat's search budgets to -1
-     (unlimited) before every solve. The two reset sites now write the
-     entry's fixed budgets instead: 200,000 conflicts / 24,000,000
-     propagations per puzzle per direction. Verified empirically: with the
-     original unlimited budgets, pigeonhole PHP(12,11) ran past 120 s;
-     with the patched budgets it returns in milliseconds.
-  2. The default linear memory (TOTAL_MEMORY) was raised from 64 MiB to
-     128 MiB (134,217,728 bytes), verified by reading the heap size after load.
+WASI libc / toolchain
+---------------------
+The two WebAssembly modules were compiled with Zig 0.13.0 (target
+wasm32-wasi). They link the WASI libc (multi-licensed Apache-2.0 with LLVM
+Exceptions / Apache-2.0 / MIT) and its components (musl, cloudlibc,
+libcxx). The corresponding license texts are in licenses/ (LICENSE,
+LICENSE-APACHE, LICENSE-APACHE-LLVM, LICENSE-MIT, Zig.txt, cloudlibc.txt,
+libcxx.txt, musl.txt).
+
+Own code
+--------
+main.ts, search.cpp, sat.c, alloc.cpp and stubs.c are my own work, under
+the MIT License in LICENSE (Copyright (c) 2026 Kay Dai).
